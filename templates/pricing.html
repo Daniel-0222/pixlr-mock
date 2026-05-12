@@ -1,0 +1,348 @@
+{% extends "base.html" %}
+{% block title %}Pricing - Choose Your Plan{% endblock %}
+{% block body_class %}page-pricing{% endblock %}
+
+{% block content %}
+<section class="tool-hero tool-hero-sm">
+    <div class="container">
+        <div class="tool-hero-content">
+            <h1>Choose Your Plan</h1>
+            <p>Start free, upgrade when you need more. Cancel anytime.</p>
+            <div class="pricing-toggle">
+                <span class="pricing-toggle-label active" data-period="monthly">Monthly</span>
+                <button class="pricing-toggle-switch" id="pricingToggle">
+                    <span class="pricing-toggle-knob"></span>
+                </button>
+                <span class="pricing-toggle-label" data-period="yearly">Yearly <span class="save-badge">Save 40%</span></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section pricing-section">
+    <div class="container">
+        <div class="pricing-grid">
+            <!-- Free Plan -->
+            <div class="pricing-card">
+                <div class="pricing-card-header">
+                    <h3>Free</h3>
+                    <p class="pricing-card-desc">For casual users and hobbyists</p>
+                    <div class="pricing-price">
+                        <span class="price-amount">$0</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                </div>
+                <div class="pricing-card-body">
+                    <ul class="pricing-features">
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Basic photo editing tools
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Pixlr X editor access
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            100+ free templates
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            5 AI image generations/day
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            3 background removals/day
+                        </li>
+                        <li class="feature-excluded">
+                            <svg width="16" height="16" fill="none" stroke="#666" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                            <span class="excluded-text">Pixlr E editor</span>
+                        </li>
+                        <li class="feature-excluded">
+                            <svg width="16" height="16" fill="none" stroke="#666" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                            <span class="excluded-text">Premium templates</span>
+                        </li>
+                        <li class="feature-excluded">
+                            <svg width="16" height="16" fill="none" stroke="#666" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                            <span class="excluded-text">Batch editor</span>
+                        </li>
+                        <li class="feature-excluded">
+                            <svg width="16" height="16" fill="none" stroke="#666" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                            <span class="excluded-text">Ad-free experience</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pricing-card-footer">
+                    <a href="{{ url_for('signup') }}" class="btn btn-outline btn-lg btn-block">Get Started</a>
+                </div>
+            </div>
+
+            <!-- Plus Plan -->
+            <div class="pricing-card pricing-card-featured">
+                <div class="pricing-card-badge">Most Popular</div>
+                <div class="pricing-card-header">
+                    <h3>Plus</h3>
+                    <p class="pricing-card-desc">For creators and small businesses</p>
+                    <div class="pricing-price">
+                        <span class="price-amount" data-monthly="$7.99" data-yearly="$4.90">$7.99</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                </div>
+                <div class="pricing-card-body">
+                    <ul class="pricing-features">
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Everything in Free
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Pixlr E advanced editor
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            5,000+ premium templates
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            50 AI generations/day
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Unlimited background removals
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Batch editor (up to 25 images)
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Ad-free experience
+                        </li>
+                        <li class="feature-excluded">
+                            <svg width="16" height="16" fill="none" stroke="#666" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                            <span class="excluded-text">Priority support</span>
+                        </li>
+                        <li class="feature-excluded">
+                            <svg width="16" height="16" fill="none" stroke="#666" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                            <span class="excluded-text">Team collaboration</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pricing-card-footer">
+                    <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg btn-block">Start Free Trial</a>
+                </div>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="pricing-card">
+                <div class="pricing-card-header">
+                    <h3>Premium</h3>
+                    <p class="pricing-card-desc">For professionals and teams</p>
+                    <div class="pricing-price">
+                        <span class="price-amount" data-monthly="$12.99" data-yearly="$7.90">$12.99</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                </div>
+                <div class="pricing-card-body">
+                    <ul class="pricing-features">
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Everything in Plus
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Unlimited AI generations
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            All premium templates
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Batch editor (up to 100 images)
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Priority support
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Team collaboration (up to 5)
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Custom brand kit
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            100GB cloud storage
+                        </li>
+                        <li class="feature-included">
+                            <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M3 8l4 4 6-6"/></svg>
+                            Commercial license
+                        </li>
+                    </ul>
+                </div>
+                <div class="pricing-card-footer">
+                    <a href="{{ url_for('signup') }}" class="btn btn-outline btn-lg btn-block">Start Free Trial</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Comparison Table -->
+        <div class="comparison-section">
+            <h2>Feature Comparison</h2>
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Free</th>
+                            <th class="featured-col">Plus</th>
+                            <th>Premium</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pixlr X Editor</td>
+                            <td><span class="check">&#10003;</span></td>
+                            <td class="featured-col"><span class="check">&#10003;</span></td>
+                            <td><span class="check">&#10003;</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pixlr E Editor</td>
+                            <td><span class="cross">&#10007;</span></td>
+                            <td class="featured-col"><span class="check">&#10003;</span></td>
+                            <td><span class="check">&#10003;</span></td>
+                        </tr>
+                        <tr>
+                            <td>Templates</td>
+                            <td>100+</td>
+                            <td class="featured-col">5,000+</td>
+                            <td>10,000+</td>
+                        </tr>
+                        <tr>
+                            <td>AI Image Generation</td>
+                            <td>5/day</td>
+                            <td class="featured-col">50/day</td>
+                            <td>Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td>Background Removal</td>
+                            <td>3/day</td>
+                            <td class="featured-col">Unlimited</td>
+                            <td>Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td>Batch Editor</td>
+                            <td><span class="cross">&#10007;</span></td>
+                            <td class="featured-col">25 images</td>
+                            <td>100 images</td>
+                        </tr>
+                        <tr>
+                            <td>Cloud Storage</td>
+                            <td>1 GB</td>
+                            <td class="featured-col">20 GB</td>
+                            <td>100 GB</td>
+                        </tr>
+                        <tr>
+                            <td>Ad-Free</td>
+                            <td><span class="cross">&#10007;</span></td>
+                            <td class="featured-col"><span class="check">&#10003;</span></td>
+                            <td><span class="check">&#10003;</span></td>
+                        </tr>
+                        <tr>
+                            <td>Priority Support</td>
+                            <td><span class="cross">&#10007;</span></td>
+                            <td class="featured-col"><span class="cross">&#10007;</span></td>
+                            <td><span class="check">&#10003;</span></td>
+                        </tr>
+                        <tr>
+                            <td>Team Collaboration</td>
+                            <td><span class="cross">&#10007;</span></td>
+                            <td class="featured-col"><span class="cross">&#10007;</span></td>
+                            <td>Up to 5</td>
+                        </tr>
+                        <tr>
+                            <td>Commercial License</td>
+                            <td><span class="cross">&#10007;</span></td>
+                            <td class="featured-col"><span class="check">&#10003;</span></td>
+                            <td><span class="check">&#10003;</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="pricing-faq">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">Can I cancel my subscription anytime?</button>
+                    <div class="faq-answer">
+                        <p>Yes, you can cancel your subscription at any time. Your access will continue until the end of your current billing period.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Is there a free trial?</button>
+                    <div class="faq-answer">
+                        <p>Yes, both Plus and Premium plans come with a 7-day free trial. No credit card required to start.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">What payment methods do you accept?</button>
+                    <div class="faq-answer">
+                        <p>We accept all major credit cards, PayPal, and Apple Pay. All payments are processed securely.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Can I switch plans later?</button>
+                    <div class="faq-answer">
+                        <p>Absolutely! You can upgrade or downgrade your plan at any time from your account settings.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Do you offer refunds?</button>
+                    <div class="faq-answer">
+                        <p>We offer a 30-day money-back guarantee on all paid plans. Contact support for assistance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Pricing toggle
+    const toggle = document.getElementById('pricingToggle');
+    const labels = document.querySelectorAll('.pricing-toggle-label');
+    let isYearly = false;
+
+    toggle.addEventListener('click', () => {
+        isYearly = !isYearly;
+        toggle.classList.toggle('active', isYearly);
+        labels.forEach(l => l.classList.toggle('active'));
+
+        document.querySelectorAll('.price-amount').forEach(el => {
+            if (el.dataset.monthly && el.dataset.yearly) {
+                el.textContent = isYearly ? el.dataset.yearly : el.dataset.monthly;
+            }
+        });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.closest('.faq-item');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        });
+    });
+});
+</script>
+{% endblock %}

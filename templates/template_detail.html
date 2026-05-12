@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}{{ template.name }} - Pixlr Template{% endblock %}
+{% block body_class %}page-template-detail{% endblock %}
+
+{% block content %}
+<section class="section template-detail-section">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb">
+            <a href="{{ url_for('templates_gallery') }}">Templates</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="{{ url_for('templates_gallery', category=template.category) }}">{{ template.category }}</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="{{ url_for('templates_gallery', category=template.category, subcategory=template.subcategory) }}">{{ template.subcategory }}</a>
+            <span class="breadcrumb-sep">/</span>
+            <span>{{ template.name }}</span>
+        </nav>
+
+        <div class="template-detail-layout">
+            <!-- Preview -->
+            <div class="template-detail-preview">
+                <div class="template-preview-image" style="background: linear-gradient(135deg, {{ template.color_primary }}, {{ template.color_secondary }}); aspect-ratio: {{ template.width }}/{{ template.height }};">
+                    {% if template.is_premium %}
+                    <span class="premium-badge premium-badge-lg">Premium</span>
+                    {% endif %}
+                    <div class="template-preview-placeholder">
+                        <svg width="80" height="80" fill="none" stroke="white" stroke-width="1" opacity="0.5">
+                            <rect x="10" y="10" width="60" height="60" rx="8"/>
+                            <path d="M25 35h30M25 45h20"/>
+                            <circle cx="35" cy="25" r="5"/>
+                        </svg>
+                        <span style="color:white;opacity:0.7;font-size:1.1rem;">{{ template.name }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info -->
+            <div class="template-detail-info">
+                <h1>{{ template.name }}</h1>
+                <div class="template-meta">
+                    <span class="template-meta-item">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/></svg>
+                        {{ template.width }} x {{ template.height }}px
+                    </span>
+                    <span class="template-meta-item">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h8"/></svg>
+                        {{ template.subcategory }}
+                    </span>
+                    <span class="template-meta-item">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h8v8H4z"/><path d="M2 6h2M12 6h2M8 2v2M8 12v2"/></svg>
+                        {{ template.category }}
+                    </span>
+                    {% if template.is_premium %}
+                    <span class="template-meta-item meta-premium">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z"/></svg>
+                        Premium
+                    </span>
+                    {% else %}
+                    <span class="template-meta-item meta-free">
+                        Free
+                    </span>
+                    {% endif %}
+                </div>
+
+                <p class="template-description">{{ template.description }}</p>
+
+                <div class="template-tags">
+                    {% for tag in template.tags.split(',') %}
+                    <a href="{{ url_for('templates_gallery', q=tag.strip()) }}" class="tag-chip">{{ tag.strip() }}</a>
+                    {% endfor %}
+                </div>
+
+                <div class="template-actions">
+                    <a href="{{ url_for('editor_x') }}" class="btn btn-primary btn-lg">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l4 4-9 9H3v-4L12 2z"/></svg>
+                        Edit in Pixlr X
+                    </a>
+                    <a href="{{ url_for('editor_e') }}" class="btn btn-outline btn-lg">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M3 9h14"/></svg>
+                        Edit in Pixlr E
+                    </a>
+                </div>
+
+                {% if template.is_premium %}
+                <div class="premium-notice">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 1l2.5 5h5.5l-4 3.5 1.5 5.5-5.5-3-5.5 3 1.5-5.5-4-3.5h5.5z"/></svg>
+                    <div>
+                        <strong>Premium Template</strong>
+                        <p>This template requires a Plus or Premium plan. <a href="{{ url_for('pricing') }}">View pricing</a></p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Related Templates -->
+        {% if related %}
+        <div class="related-templates">
+            <h2>Related Templates</h2>
+            <div class="templates-grid templates-grid-sm">
+                {% for tmpl in related %}
+                <a href="{{ url_for('template_detail', template_id=tmpl.id) }}" class="template-card">
+                    <div class="template-card-preview" style="background: linear-gradient(135deg, {{ tmpl.color_primary }}, {{ tmpl.color_secondary }}); aspect-ratio: {{ tmpl.width }}/{{ tmpl.height }};">
+                        {% if tmpl.is_premium %}
+                        <span class="premium-badge">Premium</span>
+                        {% endif %}
+                    </div>
+                    <div class="template-card-info">
+                        <h3 class="template-card-name">{{ tmpl.name }}</h3>
+                        <span class="template-card-category">{{ tmpl.subcategory }}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

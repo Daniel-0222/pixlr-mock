@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}AI Image Generator - Create Images from Text{% endblock %}
+{% block body_class %}page-ai-generator{% endblock %}
+
+{% block content %}
+<section class="tool-hero">
+    <div class="container">
+        <div class="tool-hero-content">
+            <span class="tool-badge">AI Powered</span>
+            <h1>AI Image Generator</h1>
+            <p>Transform your ideas into stunning images. Simply describe what you want and our AI will create it for you.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="ai-gen-layout">
+            <!-- Generator Form -->
+            <div class="ai-gen-form-panel">
+                <form method="POST" id="aiGenForm" class="ai-gen-form">
+                    <div class="form-group">
+                        <label for="prompt" class="form-label">Describe your image</label>
+                        <textarea id="prompt" name="prompt" class="form-textarea" rows="4" placeholder="A majestic mountain landscape at sunset with golden light reflecting off a crystal-clear lake..." required>{{ request.form.get('prompt', '') }}</textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="style" class="form-label">Style</label>
+                            <select id="style" name="style" class="form-select">
+                                <option value="realistic" {% if request.form.get('style') == 'realistic' %}selected{% endif %}>Realistic</option>
+                                <option value="digital-art" {% if request.form.get('style') == 'digital-art' %}selected{% endif %}>Digital Art</option>
+                                <option value="anime" {% if request.form.get('style') == 'anime' %}selected{% endif %}>Anime</option>
+                                <option value="oil-painting" {% if request.form.get('style') == 'oil-painting' %}selected{% endif %}>Oil Painting</option>
+                                <option value="watercolor" {% if request.form.get('style') == 'watercolor' %}selected{% endif %}>Watercolor</option>
+                                <option value="3d-render" {% if request.form.get('style') == '3d-render' %}selected{% endif %}>3D Render</option>
+                                <option value="pixel-art" {% if request.form.get('style') == 'pixel-art' %}selected{% endif %}>Pixel Art</option>
+                                <option value="pencil-sketch" {% if request.form.get('style') == 'pencil-sketch' %}selected{% endif %}>Pencil Sketch</option>
+                                <option value="comic" {% if request.form.get('style') == 'comic' %}selected{% endif %}>Comic Book</option>
+                                <option value="cinematic" {% if request.form.get('style') == 'cinematic' %}selected{% endif %}>Cinematic</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="count" class="form-label">Number of images</label>
+                            <select id="count" name="count" class="form-select">
+                                <option value="1">1 image</option>
+                                <option value="2">2 images</option>
+                                <option value="4" selected>4 images</option>
+                                <option value="8">8 images</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="width" class="form-label">Width</label>
+                            <select id="width" name="width" class="form-select">
+                                <option value="256">256px</option>
+                                <option value="512" selected>512px</option>
+                                <option value="768">768px</option>
+                                <option value="1024">1024px</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="height" class="form-label">Height</label>
+                            <select id="height" name="height" class="form-select">
+                                <option value="256">256px</option>
+                                <option value="512" selected>512px</option>
+                                <option value="768">768px</option>
+                                <option value="1024">1024px</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Quick Presets</label>
+                        <div class="preset-chips">
+                            <button type="button" class="preset-chip" data-size="512x512">Square</button>
+                            <button type="button" class="preset-chip" data-size="768x512">Landscape</button>
+                            <button type="button" class="preset-chip" data-size="512x768">Portrait</button>
+                            <button type="button" class="preset-chip" data-size="1024x576">Widescreen</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" id="generateBtn">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l1.5 3 3.5.5-2.5 2.5.5 3.5L12 10l-3 1.5.5-3.5L7 5.5l3.5-.5z"/></svg>
+                        Generate Images
+                    </button>
+                </form>
+
+                <div class="prompt-suggestions">
+                    <h4>Try these prompts:</h4>
+                    <button class="prompt-suggestion" data-prompt="A serene Japanese garden with cherry blossoms, koi pond, and traditional wooden bridge at golden hour">Japanese Garden</button>
+                    <button class="prompt-suggestion" data-prompt="Futuristic cyberpunk cityscape at night with neon lights, flying cars, and holographic billboards">Cyberpunk City</button>
+                    <button class="prompt-suggestion" data-prompt="Cozy coffee shop interior with warm lighting, bookshelves, plants, and rain on the windows">Cozy Coffee Shop</button>
+                    <button class="prompt-suggestion" data-prompt="Abstract colorful fluid art with swirling patterns of blue, purple, and gold">Abstract Art</button>
+                    <button class="prompt-suggestion" data-prompt="Cute robot character in a flower garden, Pixar-style 3D rendering">Cute Robot</button>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="ai-gen-results-panel">
+                {% if generations %}
+                <h3 class="results-title">Generated Images</h3>
+                <div class="gen-results-grid">
+                    {% for gen in generations %}
+                    <div class="gen-result-card">
+                        <div class="gen-result-image" style="background: linear-gradient(135deg, {{ gen.result_color }}, {{ gen.result_color }}88); aspect-ratio: {{ gen.width }}/{{ gen.height }};">
+                            <div class="gen-result-placeholder">
+                                <svg width="48" height="48" fill="none" stroke="white" stroke-width="1"><path d="M12 2l1.5 3 3.5.5-2.5 2.5.5 3.5L12 10l-3 1.5.5-3.5L7 5.5l3.5-.5z"/><circle cx="24" cy="24" r="20"/></svg>
+                                <span>AI Generated</span>
+                            </div>
+                        </div>
+                        <div class="gen-result-actions">
+                            <button class="btn btn-sm btn-primary">Download</button>
+                            <button class="btn btn-sm btn-outline">Edit in Pixlr</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="gen-empty-state">
+                    <svg width="80" height="80" fill="none" stroke="currentColor" stroke-width="1">
+                        <circle cx="40" cy="40" r="30" stroke-dasharray="4 4"/>
+                        <path d="M30 35l5 5 10-10"/>
+                        <path d="M35 20l2 4 4.5.5-3 3 .5 4.5-4-2-4 2 .5-4.5-3-3 4.5-.5z"/>
+                    </svg>
+                    <h3>Your images will appear here</h3>
+                    <p>Enter a prompt and click Generate to create AI images</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Prompt suggestions
+    document.querySelectorAll('.prompt-suggestion').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.getElementById('prompt').value = btn.dataset.prompt;
+        });
+    });
+
+    // Size presets
+    document.querySelectorAll('.preset-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const [w, h] = btn.dataset.size.split('x');
+            document.getElementById('width').value = w;
+            document.getElementById('height').value = h;
+            document.querySelectorAll('.preset-chip').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+
+    // Generation loading state
+    document.getElementById('aiGenForm').addEventListener('submit', function() {
+        const btn = document.getElementById('generateBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-sm"></span> Generating...';
+    });
+});
+</script>
+{% endblock %}

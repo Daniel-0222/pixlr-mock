@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pixlr{% endblock %} - Photo Editor &amp; Design Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-logo">
+                <span class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+                        <path d="M10 22V10h4.5c1.2 0 2.2.3 2.9.9.7.6 1.1 1.4 1.1 2.5 0 1.1-.4 2-1.1 2.6-.7.6-1.7.9-2.9.9H13v5.1H10zm3-7.3h1.3c.5 0 .9-.1 1.2-.4.3-.3.4-.6.4-1s-.1-.8-.4-1c-.3-.3-.7-.4-1.2-.4H13v2.8z" fill="white"/>
+                        <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+                    </svg>
+                </span>
+                <span class="logo-text">Pixlr</span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <div class="nav-dropdown">
+                    <button class="nav-link dropdown-toggle">Tools <svg width="10" height="6" viewBox="0 0 10 6" fill="currentColor"><path d="M1 1l4 4 4-4"/></svg></button>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('editor_x') }}" class="dropdown-item">
+                            <span class="dropdown-icon" style="background:#6366f1;">X</span>
+                            <div>
+                                <div class="dropdown-item-title">Pixlr X</div>
+                                <div class="dropdown-item-desc">Simple photo editor</div>
+                            </div>
+                        </a>
+                        <a href="{{ url_for('editor_e') }}" class="dropdown-item">
+                            <span class="dropdown-icon" style="background:#ec4899;">E</span>
+                            <div>
+                                <div class="dropdown-item-title">Pixlr E</div>
+                                <div class="dropdown-item-desc">Advanced photo editor</div>
+                            </div>
+                        </a>
+                        <a href="{{ url_for('remove_background') }}" class="dropdown-item">
+                            <span class="dropdown-icon" style="background:#8b5cf6;">BG</span>
+                            <div>
+                                <div class="dropdown-item-title">Remove Background</div>
+                                <div class="dropdown-item-desc">AI background removal</div>
+                            </div>
+                        </a>
+                        <a href="{{ url_for('ai_image_generator') }}" class="dropdown-item">
+                            <span class="dropdown-icon" style="background:#f59e0b;">AI</span>
+                            <div>
+                                <div class="dropdown-item-title">AI Image Generator</div>
+                                <div class="dropdown-item-desc">Create images from text</div>
+                            </div>
+                        </a>
+                        <a href="{{ url_for('batch_editor') }}" class="dropdown-item">
+                            <span class="dropdown-icon" style="background:#10b981;">B</span>
+                            <div>
+                                <div class="dropdown-item-title">Batch Editor</div>
+                                <div class="dropdown-item-desc">Edit multiple images</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <a href="{{ url_for('templates_gallery') }}" class="nav-link">Templates</a>
+                <a href="{{ url_for('pricing') }}" class="nav-link">Pricing</a>
+            </div>
+
+            <div class="nav-actions">
+                {% if current_user %}
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                    <div class="nav-dropdown">
+                        <button class="nav-avatar-btn dropdown-toggle" style="background: {{ current_user.avatar_color }};">
+                            {{ current_user.display_name[0]|upper if current_user.display_name else 'U' }}
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-right">
+                            <div class="dropdown-user-info">
+                                <div class="dropdown-user-name">{{ current_user.display_name }}</div>
+                                <div class="dropdown-user-email">{{ current_user.email }}</div>
+                                <span class="plan-badge plan-{{ current_user.plan }}">{{ current_user.plan|title }}</span>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a href="{{ url_for('dashboard') }}" class="dropdown-item">My Projects</a>
+                            <a href="{{ url_for('account_settings') }}" class="dropdown-item">Account Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="{{ url_for('logout') }}" class="dropdown-item dropdown-item-danger">Log Out</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="nav-link">Log In</a>
+                    <a href="{{ url_for('signup') }}" class="btn btn-primary btn-sm">Sign Up Free</a>
+                {% endif %}
+                <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="flash-message flash-{{ category }}">
+            <span>{{ message }}</span>
+            <button class="flash-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Main content -->
+    <main class="{% block main_class %}main-content{% endblock %}">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    {% block footer %}
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="{{ url_for('index') }}" class="footer-logo">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="url(#logoGrad2)"/>
+                            <path d="M10 22V10h4.5c1.2 0 2.2.3 2.9.9.7.6 1.1 1.4 1.1 2.5 0 1.1-.4 2-1.1 2.6-.7.6-1.7.9-2.9.9H13v5.1H10z" fill="white"/>
+                            <defs><linearGradient id="logoGrad2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+                        </svg>
+                        <span>Pixlr</span>
+                    </a>
+                    <p class="footer-tagline">AI-powered photo editing for everyone.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <a href="{{ url_for('editor_x') }}">Pixlr X</a>
+                    <a href="{{ url_for('editor_e') }}">Pixlr E</a>
+                    <a href="{{ url_for('remove_background') }}">Remove Background</a>
+                    <a href="{{ url_for('ai_image_generator') }}">AI Image Generator</a>
+                    <a href="{{ url_for('batch_editor') }}">Batch Editor</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <a href="{{ url_for('templates_gallery') }}">Templates</a>
+                    <a href="{{ url_for('pricing') }}">Pricing</a>
+                    <a href="#">Tutorials</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Support</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pixlr (Mock). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

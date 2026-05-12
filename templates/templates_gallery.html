@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Templates - Design Templates for Every Occasion{% endblock %}
+{% block body_class %}page-templates{% endblock %}
+
+{% block content %}
+<section class="tool-hero tool-hero-sm">
+    <div class="container">
+        <div class="tool-hero-content">
+            <h1>Design Templates</h1>
+            <p>Thousands of professionally designed templates. Find the perfect starting point for your next project.</p>
+            <!-- Search bar -->
+            <form method="GET" action="{{ url_for('templates_gallery') }}" class="template-search-form">
+                <div class="search-input-wrapper">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l4 4"/></svg>
+                    <input type="text" name="q" class="search-input" placeholder="Search templates..." value="{{ search_query }}">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="section templates-section">
+    <div class="container">
+        <!-- Category Filters -->
+        <div class="template-filters">
+            <div class="filter-group">
+                <a href="{{ url_for('templates_gallery') }}" class="filter-chip {% if not current_category %}active{% endif %}">All</a>
+                {% for cat in categories %}
+                <a href="{{ url_for('templates_gallery', category=cat) }}" class="filter-chip {% if current_category == cat %}active{% endif %}">{{ cat }}</a>
+                {% endfor %}
+            </div>
+            <div class="filter-group filter-subcategories">
+                {% if current_category %}
+                {% for sub in subcategories %}
+                {% if not current_category or sub in ['Instagram Post','Instagram Story','Facebook Cover','YouTube Thumbnail','Flyer','Poster','Business Card','Brochure','Invitation','Birthday','Wedding'] %}
+                <a href="{{ url_for('templates_gallery', category=current_category, subcategory=sub) }}" class="filter-chip filter-chip-sm {% if current_subcategory == sub %}active{% endif %}">{{ sub }}</a>
+                {% endif %}
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Results count -->
+        <div class="templates-meta">
+            <span class="results-count">
+                {% if search_query %}
+                    Results for "{{ search_query }}"
+                {% endif %}
+                ({{ pagination.total }} templates)
+            </span>
+            <div class="sort-options">
+                <label>Sort by:</label>
+                <select class="form-select-sm" id="templateSort">
+                    <option value="newest">Newest</option>
+                    <option value="popular">Popular</option>
+                    <option value="name">Name</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Templates Grid -->
+        {% if templates %}
+        <div class="templates-grid">
+            {% for template in templates %}
+            <a href="{{ url_for('template_detail', template_id=template.id) }}" class="template-card">
+                <div class="template-card-preview" style="background: linear-gradient(135deg, {{ template.color_primary }}, {{ template.color_secondary }}); aspect-ratio: {{ template.width }}/{{ template.height }};">
+                    {% if template.is_premium %}
+                    <span class="premium-badge">Premium</span>
+                    {% endif %}
+                    <div class="template-card-overlay">
+                        <span class="template-card-size">{{ template.width }}x{{ template.height }}</span>
+                    </div>
+                </div>
+                <div class="template-card-info">
+                    <h3 class="template-card-name">{{ template.name }}</h3>
+                    <span class="template-card-category">{{ template.subcategory }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if pagination.pages > 1 %}
+        <div class="pagination">
+            {% if pagination.has_prev %}
+            <a href="{{ url_for('templates_gallery', page=pagination.prev_num, category=current_category, subcategory=current_subcategory, q=search_query) }}" class="pagination-btn">&laquo; Previous</a>
+            {% endif %}
+
+            {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                {% if p %}
+                    <a href="{{ url_for('templates_gallery', page=p, category=current_category, subcategory=current_subcategory, q=search_query) }}" class="pagination-btn {% if p == pagination.page %}active{% endif %}">{{ p }}</a>
+                {% else %}
+                    <span class="pagination-ellipsis">...</span>
+                {% endif %}
+            {% endfor %}
+
+            {% if pagination.has_next %}
+            <a href="{{ url_for('templates_gallery', page=pagination.next_num, category=current_category, subcategory=current_subcategory, q=search_query) }}" class="pagination-btn">Next &raquo;</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="empty-state">
+            <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="48" height="48" rx="8" stroke-dasharray="4 4"/><path d="M28 28h8M28 36h8M24 28v12"/></svg>
+            <h3>No templates found</h3>
+            <p>Try a different search term or browse all categories.</p>
+            <a href="{{ url_for('templates_gallery') }}" class="btn btn-primary">View All Templates</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

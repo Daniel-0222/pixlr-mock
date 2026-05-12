@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+instance/
+.env
+node_modules/
+.DS_Store
+venv/
+.venv/
+dist/
+build/
+*.egg-info/
+LOCAL_ROLLOUT_ROUND_*.md
+LOCAL_BUGFIX_TASKS_ROUND_*.md
+SIM_LOOP_STATE.json

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - My Projects{% endblock %}
+{% block body_class %}page-dashboard{% endblock %}
+
+{% block content %}
+<section class="section dashboard-section">
+    <div class="container">
+        <div class="dashboard-header">
+            <div class="dashboard-header-left">
+                <h1>My Projects</h1>
+                <p>Manage your designs and start new projects</p>
+            </div>
+            <div class="dashboard-header-right">
+                <button class="btn btn-primary" id="newProjectBtn" onclick="document.getElementById('newProjectModal').classList.add('active')">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v12M2 8h12"/></svg>
+                    New Project
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dashboard-quick-actions">
+            <a href="{{ url_for('editor_x') }}" class="quick-action-card">
+                <div class="quick-action-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">X</div>
+                <span>Open Pixlr X</span>
+            </a>
+            <a href="{{ url_for('editor_e') }}" class="quick-action-card">
+                <div class="quick-action-icon" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">E</div>
+                <span>Open Pixlr E</span>
+            </a>
+            <a href="{{ url_for('remove_background') }}" class="quick-action-card">
+                <div class="quick-action-icon" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">BG</div>
+                <span>Remove BG</span>
+            </a>
+            <a href="{{ url_for('ai_image_generator') }}" class="quick-action-card">
+                <div class="quick-action-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">AI</div>
+                <span>AI Generator</span>
+            </a>
+            <a href="{{ url_for('templates_gallery') }}" class="quick-action-card">
+                <div class="quick-action-icon" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">T</div>
+                <span>Templates</span>
+            </a>
+        </div>
+
+        <!-- Projects Grid -->
+        {% if projects %}
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card">
+                <div class="project-card-preview" style="background: linear-gradient(135deg, {{ project.thumbnail_color }}, {{ project.thumbnail_color }}99);">
+                    <div class="project-card-overlay">
+                        <a href="{{ url_for('editor_x' if project.editor_type == 'x' else 'editor_e', project=project.id) }}" class="btn btn-sm btn-primary">Open</a>
+                    </div>
+                    <span class="project-editor-badge">{{ project.editor_type|upper }}</span>
+                </div>
+                <div class="project-card-info">
+                    <h3 class="project-card-name">{{ project.name }}</h3>
+                    <div class="project-card-meta">
+                        <span>{{ project.width }}x{{ project.height }}</span>
+                        <span>{{ project.updated_at.strftime('%b %d, %Y') }}</span>
+                    </div>
+                </div>
+                <div class="project-card-actions">
+                    <a href="{{ url_for('editor_x' if project.editor_type == 'x' else 'editor_e', project=project.id) }}" class="btn btn-xs btn-ghost">Edit</a>
+                    <form method="POST" action="{{ url_for('delete_project', project_id=project.id) }}" class="inline-form" onsubmit="return confirm('Delete this project?')">
+                        <button type="submit" class="btn btn-xs btn-ghost btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <svg width="80" height="80" fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="10" y="10" width="60" height="60" rx="12" stroke-dasharray="4 4"/>
+                <path d="M40 30v20M30 40h20"/>
+            </svg>
+            <h3>No projects yet</h3>
+            <p>Create your first project to get started</p>
+            <button class="btn btn-primary" onclick="document.getElementById('newProjectModal').classList.add('active')">Create Project</button>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- New Project Modal -->
+<div class="modal" id="newProjectModal">
+    <div class="modal-backdrop" onclick="this.parentElement.classList.remove('active')"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>New Project</h2>
+            <button class="modal-close" onclick="this.closest('.modal').classList.remove('active')">&times;</button>
+        </div>
+        <form method="POST" action="{{ url_for('new_project') }}">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Project Name</label>
+                    <input type="text" name="name" class="form-input" placeholder="My Awesome Design" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Width (px)</label>
+                        <input type="number" name="width" class="form-input" value="1080" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Height (px)</label>
+                        <input type="number" name="height" class="form-input" value="1080" min="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Editor</label>
+                    <div class="editor-choice">
+                        <label class="editor-choice-option">
+                            <input type="radio" name="editor_type" value="x" checked>
+                            <div class="editor-choice-card">
+                                <div class="editor-choice-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">X</div>
+                                <div>
+                                    <strong>Pixlr X</strong>
+                                    <p>Simple &amp; Quick</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="editor-choice-option">
+                            <input type="radio" name="editor_type" value="e">
+                            <div class="editor-choice-card">
+                                <div class="editor-choice-icon" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">E</div>
+                                <div>
+                                    <strong>Pixlr E</strong>
+                                    <p>Advanced &amp; Pro</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Presets</label>
+                    <div class="size-presets">
+                        <button type="button" class="preset-btn" data-w="1080" data-h="1080">Instagram<br><small>1080x1080</small></button>
+                        <button type="button" class="preset-btn" data-w="1080" data-h="1920">Story<br><small>1080x1920</small></button>
+                        <button type="button" class="preset-btn" data-w="1280" data-h="720">YouTube<br><small>1280x720</small></button>
+                        <button type="button" class="preset-btn" data-w="820" data-h="312">FB Cover<br><small>820x312</small></button>
+                        <button type="button" class="preset-btn" data-w="1920" data-h="1080">Full HD<br><small>1920x1080</small></button>
+                        <button type="button" class="preset-btn" data-w="2480" data-h="3508">A4<br><small>2480x3508</small></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" onclick="this.closest('.modal').classList.remove('active')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Create Project</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const form = btn.closest('form');
+            form.querySelector('[name="width"]').value = btn.dataset.w;
+            form.querySelector('[name="height"]').value = btn.dataset.h;
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+});
+</script>
+{% endblock %}

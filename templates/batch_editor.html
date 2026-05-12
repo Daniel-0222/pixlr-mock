@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+{% block title %}Batch Editor - Edit Multiple Images{% endblock %}
+{% block body_class %}page-batch-editor{% endblock %}
+
+{% block content %}
+<section class="tool-hero">
+    <div class="container">
+        <div class="tool-hero-content">
+            <span class="tool-badge">Productivity</span>
+            <h1>Batch Editor</h1>
+            <p>Edit multiple images at once. Resize, convert formats, apply filters, and add watermarks in bulk.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="batch-editor-app">
+            <!-- Upload Section -->
+            <div class="batch-upload-section">
+                <div class="batch-dropzone" id="batchDropZone">
+                    <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="4" y="8" width="32" height="24" rx="4" stroke-dasharray="3 3"/>
+                        <rect x="8" y="4" width="32" height="24" rx="4" stroke-dasharray="3 3"/>
+                        <rect x="12" y="0" width="32" height="24" rx="4"/>
+                        <path d="M28 8v8M24 12h8"/>
+                    </svg>
+                    <h3>Drop multiple images here</h3>
+                    <p>or click to browse (up to 50 images)</p>
+                    <input type="file" id="batchFileInput" multiple accept="image/*" class="file-input-hidden">
+                    <button class="btn btn-primary" id="batchUploadBtn">Select Images</button>
+                </div>
+
+                <!-- File List -->
+                <div class="batch-file-list" id="batchFileList" style="display:none;">
+                    <div class="batch-file-header">
+                        <h3><span id="fileCount">0</span> images selected</h3>
+                        <button class="btn btn-sm btn-ghost" id="batchClearBtn">Clear All</button>
+                    </div>
+                    <div class="batch-files" id="batchFiles">
+                        <!-- Files will be added here dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Options Section -->
+            <div class="batch-options-section">
+                <form method="POST" id="batchForm">
+                    <input type="hidden" name="file_count" id="batchFileCount" value="0">
+
+                    <div class="batch-option-group">
+                        <h3>Action</h3>
+                        <div class="batch-action-cards">
+                            <label class="batch-action-card active">
+                                <input type="radio" name="action" value="resize" checked>
+                                <div class="batch-action-icon">
+                                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                                </div>
+                                <span>Resize</span>
+                            </label>
+                            <label class="batch-action-card">
+                                <input type="radio" name="action" value="convert">
+                                <div class="batch-action-icon">
+                                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M17 14l3 3-3 3"/></svg>
+                                </div>
+                                <span>Convert</span>
+                            </label>
+                            <label class="batch-action-card">
+                                <input type="radio" name="action" value="filter">
+                                <div class="batch-action-icon">
+                                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18"/></svg>
+                                </div>
+                                <span>Filter</span>
+                            </label>
+                            <label class="batch-action-card">
+                                <input type="radio" name="action" value="watermark">
+                                <div class="batch-action-icon">
+                                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M8 12h8M8 8h4"/></svg>
+                                </div>
+                                <span>Watermark</span>
+                            </label>
+                            <label class="batch-action-card">
+                                <input type="radio" name="action" value="crop">
+                                <div class="batch-action-icon">
+                                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2v14h14M2 6h14v14"/></svg>
+                                </div>
+                                <span>Crop</span>
+                            </label>
+                            <label class="batch-action-card">
+                                <input type="radio" name="action" value="compress">
+                                <div class="batch-action-icon">
+                                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2h16v-2"/></svg>
+                                </div>
+                                <span>Compress</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Resize Options -->
+                    <div class="batch-option-panel" id="panel-resize">
+                        <h4>Resize Options</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Width (px)</label>
+                                <input type="number" name="resize_width" class="form-input" value="1080" placeholder="Width">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Height (px)</label>
+                                <input type="number" name="resize_height" class="form-input" value="1080" placeholder="Height">
+                            </div>
+                        </div>
+                        <label class="form-checkbox">
+                            <input type="checkbox" name="maintain_aspect" checked>
+                            <span>Maintain aspect ratio</span>
+                        </label>
+                    </div>
+
+                    <!-- Convert Options -->
+                    <div class="batch-option-panel" id="panel-convert" style="display:none;">
+                        <h4>Convert Options</h4>
+                        <div class="form-group">
+                            <label class="form-label">Output Format</label>
+                            <select name="output_format" class="form-select">
+                                <option value="png">PNG</option>
+                                <option value="jpg">JPG</option>
+                                <option value="webp">WebP</option>
+                                <option value="gif">GIF</option>
+                                <option value="bmp">BMP</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Quality</label>
+                            <input type="range" name="quality" min="10" max="100" value="85" class="form-range">
+                        </div>
+                    </div>
+
+                    <!-- Filter Options -->
+                    <div class="batch-option-panel" id="panel-filter" style="display:none;">
+                        <h4>Filter Options</h4>
+                        <div class="form-group">
+                            <label class="form-label">Filter</label>
+                            <select name="filter_type" class="form-select">
+                                <option value="grayscale">Grayscale</option>
+                                <option value="sepia">Sepia</option>
+                                <option value="blur">Blur</option>
+                                <option value="sharpen">Sharpen</option>
+                                <option value="brightness">Brightness +20%</option>
+                                <option value="contrast">Contrast +20%</option>
+                                <option value="invert">Invert</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Watermark Options -->
+                    <div class="batch-option-panel" id="panel-watermark" style="display:none;">
+                        <h4>Watermark Options</h4>
+                        <div class="form-group">
+                            <label class="form-label">Text</label>
+                            <input type="text" name="watermark_text" class="form-input" placeholder="Your watermark text" value="Pixlr">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Position</label>
+                                <select name="watermark_position" class="form-select">
+                                    <option value="bottom-right">Bottom Right</option>
+                                    <option value="bottom-left">Bottom Left</option>
+                                    <option value="top-right">Top Right</option>
+                                    <option value="top-left">Top Left</option>
+                                    <option value="center">Center</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Opacity</label>
+                                <input type="range" name="watermark_opacity" min="10" max="100" value="50" class="form-range">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" id="batchProcessBtn">
+                        Process Images
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results -->
+            {% if results %}
+            <div class="batch-results">
+                <div class="batch-results-header">
+                    <h3>Processing Complete</h3>
+                    <p>{{ results.processed }} images processed with "{{ results.action }}" action.</p>
+                </div>
+                <div class="batch-results-actions">
+                    <button class="btn btn-primary btn-lg">Download All (ZIP)</button>
+                    <button class="btn btn-outline">Download Individual</button>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('batchDropZone');
+    const fileInput = document.getElementById('batchFileInput');
+    const uploadBtn = document.getElementById('batchUploadBtn');
+    const fileList = document.getElementById('batchFileList');
+    const filesContainer = document.getElementById('batchFiles');
+    const fileCountEl = document.getElementById('fileCount');
+
+    uploadBtn.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('click', (e) => {
+        if (e.target !== uploadBtn) fileInput.click();
+    });
+
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        showFiles(e.dataTransfer.files);
+    });
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) showFiles(fileInput.files);
+    });
+
+    function showFiles(files) {
+        fileList.style.display = 'block';
+        fileCountEl.textContent = files.length;
+        document.getElementById('batchFileCount').value = files.length;
+        filesContainer.innerHTML = '';
+        Array.from(files).forEach((file, i) => {
+            const el = document.createElement('div');
+            el.className = 'batch-file-item';
+            el.innerHTML = `
+                <div class="batch-file-thumb" style="background:linear-gradient(135deg,hsl(${i*40},70%,50%),hsl(${i*40+60},70%,50%));"></div>
+                <div class="batch-file-info">
+                    <span class="batch-file-name">${file.name}</span>
+                    <span class="batch-file-size">${(file.size/1024).toFixed(0)} KB</span>
+                </div>
+                <button class="batch-file-remove" data-index="${i}">&times;</button>
+            `;
+            filesContainer.appendChild(el);
+        });
+    }
+
+    document.getElementById('batchClearBtn')?.addEventListener('click', () => {
+        fileList.style.display = 'none';
+        filesContainer.innerHTML = '';
+        fileCountEl.textContent = '0';
+        document.getElementById('batchFileCount').value = '0';
+    });
+
+    // Action panel switching
+    document.querySelectorAll('.batch-action-card input').forEach(radio => {
+        radio.addEventListener('change', () => {
+            document.querySelectorAll('.batch-action-card').forEach(c => c.classList.remove('active'));
+            radio.closest('.batch-action-card').classList.add('active');
+            document.querySelectorAll('.batch-option-panel').forEach(p => p.style.display = 'none');
+            const panel = document.getElementById('panel-' + radio.value);
+            if (panel) panel.style.display = 'block';
+        });
+    });
+});
+</script>
+{% endblock %}

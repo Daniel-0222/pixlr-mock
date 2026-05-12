@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block title %}Remove Background - AI Background Remover{% endblock %}
+{% block body_class %}page-remove-bg{% endblock %}
+
+{% block content %}
+<section class="tool-hero">
+    <div class="container">
+        <div class="tool-hero-content">
+            <span class="tool-badge">AI Powered</span>
+            <h1>Remove Background</h1>
+            <p>Automatically remove backgrounds from your images in seconds using advanced AI technology. No manual work needed.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="remove-bg-app">
+            <!-- Upload Area -->
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-dropzone" id="dropZone">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="8" y="8" width="48" height="48" rx="8" stroke-dasharray="4 4"/>
+                            <path d="M32 20v24M20 32h24"/>
+                        </svg>
+                    </div>
+                    <h3>Drop your image here</h3>
+                    <p>or click to browse</p>
+                    <p class="upload-formats">Supports: JPG, PNG, WebP (Max 10MB)</p>
+                    <form method="POST" id="bgRemoveForm" enctype="multipart/form-data">
+                        <input type="file" id="bgFileInput" name="image" accept="image/*" class="file-input-hidden">
+                        <input type="hidden" name="filename" id="bgFileName" value="">
+                        <button type="button" class="btn btn-primary btn-lg" id="bgUploadBtn">Upload Image</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Processing State -->
+            <div class="processing-state" id="processingState" style="display:none;">
+                <div class="processing-spinner">
+                    <div class="spinner"></div>
+                </div>
+                <h3>Removing background...</h3>
+                <p>AI is analyzing your image</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="processingProgress"></div>
+                </div>
+            </div>
+
+            <!-- Result Area -->
+            <div class="result-area" id="resultArea" style="display:none;">
+                <div class="result-comparison">
+                    <div class="result-panel">
+                        <h4>Original</h4>
+                        <div class="result-image" id="resultOriginal">
+                            <div class="placeholder-image" style="background: linear-gradient(135deg, #6366f1, #ec4899);">
+                                <svg width="48" height="48" fill="none" stroke="white" stroke-width="1.5"><rect x="6" y="6" width="36" height="36" rx="4"/><circle cx="16" cy="16" r="4"/><path d="M6 34l10-10 8 8 8-12 10 14"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-panel">
+                        <h4>Background Removed</h4>
+                        <div class="result-image checkered-bg" id="resultProcessed">
+                            <div class="placeholder-image transparent-result" style="background: linear-gradient(135deg, #6366f1, #ec4899);">
+                                <svg width="48" height="48" fill="none" stroke="white" stroke-width="1.5"><rect x="6" y="6" width="36" height="36" rx="4"/><circle cx="16" cy="16" r="4"/><path d="M6 34l10-10 8 8 8-12 10 14"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button class="btn btn-primary btn-lg" id="downloadResult">Download PNG</button>
+                    <button class="btn btn-outline" id="editInPixlr">Edit in Pixlr</button>
+                    <button class="btn btn-ghost" id="removeAnother">Remove Another</button>
+                </div>
+                <div class="result-options">
+                    <h4>Replace Background</h4>
+                    <div class="bg-options">
+                        <button class="bg-option active" data-bg="transparent" title="Transparent">
+                            <div class="checkered-bg-small"></div>
+                        </button>
+                        <button class="bg-option" data-bg="white" title="White">
+                            <div style="background:white;width:100%;height:100%;border-radius:4px;"></div>
+                        </button>
+                        <button class="bg-option" data-bg="black" title="Black">
+                            <div style="background:black;width:100%;height:100%;border-radius:4px;"></div>
+                        </button>
+                        <button class="bg-option" data-bg="blue" title="Blue">
+                            <div style="background:#3b82f6;width:100%;height:100%;border-radius:4px;"></div>
+                        </button>
+                        <button class="bg-option" data-bg="green" title="Green">
+                            <div style="background:#10b981;width:100%;height:100%;border-radius:4px;"></div>
+                        </button>
+                        <button class="bg-option" data-bg="gradient" title="Gradient">
+                            <div style="background:linear-gradient(135deg,#6366f1,#ec4899);width:100%;height:100%;border-radius:4px;"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if result %}
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                document.getElementById('uploadArea').style.display = 'none';
+                document.getElementById('resultArea').style.display = 'block';
+            });
+        </script>
+        {% endif %}
+
+        <!-- How it works -->
+        <div class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h3>Upload</h3>
+                    <p>Upload your image by dragging and dropping or clicking the upload button.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h3>AI Processing</h3>
+                    <p>Our AI automatically detects and removes the background in seconds.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h3>Download</h3>
+                    <p>Download your image with a transparent background or choose a new one.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadArea = document.getElementById('uploadArea');
+    const processingState = document.getElementById('processingState');
+    const resultArea = document.getElementById('resultArea');
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('bgFileInput');
+    const uploadBtn = document.getElementById('bgUploadBtn');
+
+    uploadBtn.addEventListener('click', () => fileInput.click());
+
+    dropZone.addEventListener('click', (e) => {
+        if (e.target !== uploadBtn && !uploadBtn.contains(e.target)) {
+            fileInput.click();
+        }
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drag-over');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        simulateProcessing();
+    });
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) simulateProcessing();
+    });
+
+    function simulateProcessing() {
+        uploadArea.style.display = 'none';
+        processingState.style.display = 'block';
+        const progress = document.getElementById('processingProgress');
+        let pct = 0;
+        const interval = setInterval(() => {
+            pct += Math.random() * 15;
+            if (pct >= 100) {
+                pct = 100;
+                clearInterval(interval);
+                setTimeout(() => {
+                    processingState.style.display = 'none';
+                    resultArea.style.display = 'block';
+                }, 500);
+            }
+            progress.style.width = pct + '%';
+        }, 300);
+    }
+
+    document.getElementById('removeAnother')?.addEventListener('click', () => {
+        resultArea.style.display = 'none';
+        uploadArea.style.display = 'block';
+    });
+
+    document.querySelectorAll('.bg-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.bg-option').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+});
+</script>
+{% endblock %}
